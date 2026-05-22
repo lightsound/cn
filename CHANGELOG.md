@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.3](https://github.com/lightsound/cn/compare/v2.0.2...v2.0.3) (2026-05-22)
+
+
+### Miscellaneous Chores
+
+* upgrade dev dependencies ([da7d907](https://github.com/lightsound/cn/commit/da7d907ee47288142f082c671c31fff7f0e7080c))
+
 ## [2.0.2](https://github.com/lightsound/cn/compare/v2.0.1...v2.0.2) (2026-04-05)
 
 
