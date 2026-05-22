@@ -9,7 +9,7 @@ A tiny, **blazing fast** utility for constructing `className` strings conditiona
 
 ## Features
 
-- **Blazing Fast**: Up to 37% faster than `clsx/lite`
+- **Blazing Fast**: Up to 36% faster than `clsx/lite`
 - **Tiny**: ~130B gzipped (smaller than clsx/lite!)
 - **TypeScript**: Full type support out of the box
 - **Simple API**: Strings only - no objects, no arrays, maximum performance
@@ -37,10 +37,10 @@ If you only use string-based class composition (the most common pattern with Tai
 
 | Test Case  | @lightsound/cn | clsx/lite | Improvement    |
 | ---------- | -------------- | --------- | -------------- |
-| 2 strings  | 20.77 ns       | 33.07 ns  | **37% faster** |
-| 3 strings  | 51.46 ns       | 66.21 ns  | **22% faster** |
-| 5 strings  | 67.62 ns       | 90.96 ns  | **26% faster** |
-| 10 strings | 105.83 ns      | 144.33 ns | **27% faster** |
+| 2 strings  | 21.24 ns       | 33.15 ns  | **36% faster** |
+| 3 strings  | 51.04 ns       | 66.68 ns  | **23% faster** |
+| 5 strings  | 67.03 ns       | 87.44 ns  | **23% faster** |
+| 10 strings | 102.15 ns      | 140.04 ns | **27% faster** |
 
 <!-- BENCHMARK_END -->
 
