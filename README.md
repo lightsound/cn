@@ -185,6 +185,10 @@ To enable Tailwind CSS IntelliSense for `cn()`, add this to your VS Code setting
 }
 ```
 
+## Feedback
+
+Bug reports and suggestions are welcome via [GitHub Issues](https://github.com/lightsound/cn/issues).
+
 ## License
 
 MIT © [lightsound](https://github.com/lightsound)
