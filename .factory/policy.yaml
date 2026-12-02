@@ -1,0 +1,27 @@
+# Factory policy for lightsound/cn (trial draft)
+# Contract: contracts/policy.schema.json (additionalProperties: false)
+#
+# First trial starts with `pr_only` so every passing run pauses at the human
+# approval gate (`NeedsHuman` / `awaiting_merge_approval`) and never auto-merges.
+# Keep this file committed on the trusted base branch (`main` or a trial base
+# branch); factory-v01 always reads policy from the base commit, never from the
+# candidate work tree.
+
+mergePolicy: pr_only
+maxDiffLines: 300
+mandatoryApprovalTriggers:
+  - migration
+  - auth
+  - dependency_change
+# Fixed entry point under .factory/ (language-neutral POSIX sh wrapper).
+# Candidate package.json scripts are never invoked by the gate.
+checkCommand: /bin/sh .factory/verify.sh
+# Last non-empty stdout line must be a CheckResult[] JSON matching
+# contracts/check-result.schema.json; human logs go to stderr.
+checkOutput: structured
+# Extra paths whose modification triggers mandatory `gate_change` approval.
+gatePaths:
+  - scripts/
+  - bench/
+  - tsconfig.json
+  - tsconfig.build.json
