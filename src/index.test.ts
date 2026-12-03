@@ -157,6 +157,10 @@ describe("cn", () => {
         "a b c d e"
       );
     });
+
+    it("should preserve argument order", () => {
+      expect(cn("b", "a", "c")).toBe("b a c");
+    });
   });
 
   describe("exports", () => {
