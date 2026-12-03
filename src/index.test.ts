@@ -146,6 +146,17 @@ describe("cn", () => {
       const result = cn(...classes);
       expect(result.split(" ").length).toBe(100);
     });
+
+    it("should not deduplicate repeated classes", () => {
+      expect(cn("foo", "foo")).toBe("foo foo");
+      expect(cn("foo", false, "foo")).toBe("foo foo");
+    });
+
+    it("should handle more than four arguments with interleaved falsy values", () => {
+      expect(cn("a", null, "b", 0, "c", undefined, "d", false, "e")).toBe(
+        "a b c d e"
+      );
+    });
   });
 
   describe("exports", () => {
