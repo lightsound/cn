@@ -125,9 +125,9 @@ This project uses **GitHub Actions** for CI/CD:
 
 1. **Test**: Runs on all PRs and pushes to main
    - Runs tests, build, size check, and benchmarks
-2. **Update README**: Auto-updates benchmark results in README on main
-3. **Release Please**: Creates release PRs automatically based on commits
-4. **Publish**: Publishes to npm when a release is created (with provenance)
+2. **Release Please**: Creates release PRs automatically based on commits
+3. **Publish**: Publishes to npm when a release is created (with provenance)
+4. **Factory Gate** (`.github/workflows/factory-gate.yml`): Evaluates PR safety on PRs to main, using the rules in `.factory/policy.yaml`
 
 ## Project Structure
 
@@ -135,6 +135,8 @@ This project uses **GitHub Actions** for CI/CD:
 src/
   index.ts              # Main entry point (cn function)
   index.test.ts         # Tests
+  tw-merge.ts           # cn variant with tailwind-merge applied
+  tw-merge.test.ts      # Tests for tw-merge
 
 bench/
   index.ts              # Interactive benchmarks
@@ -149,6 +151,10 @@ scripts/
 .github/
   workflows/
     ci.yml              # CI/CD workflow
+    factory-gate.yml    # PR safety gate (Factory Gate)
+
+.factory/
+  policy.yaml           # Factory Gate policy (protected paths, size limits)
 
 .husky/
   pre-commit            # Pre-commit hook (runs tests)
