@@ -2,7 +2,7 @@
   "mode": "full_auto",
   "owner_user_id": 8220973,
   "owner_login": "lightsound",
-  "max_changed_lines": 500,
+  "max_changed_lines": 499,
   "max_changed_files": 30,
   "protected_globs": [
     ".github/**",
