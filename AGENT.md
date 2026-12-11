@@ -127,7 +127,6 @@ This project uses **GitHub Actions** for CI/CD:
    - Runs tests, build, size check, and benchmarks
 2. **Release Please**: Creates release PRs automatically based on commits
 3. **Publish**: Publishes to npm when a release is created (with provenance)
-4. **Factory Gate** (`.github/workflows/factory-gate.yml`): Evaluates PR safety on PRs to main, using the rules in `.factory/policy.yaml`
 
 ## Project Structure
 
@@ -151,10 +150,6 @@ scripts/
 .github/
   workflows/
     ci.yml              # CI/CD workflow
-    factory-gate.yml    # PR safety gate (Factory Gate)
-
-.factory/
-  policy.yaml           # Factory Gate policy (protected paths, size limits)
 
 .husky/
   pre-commit            # Pre-commit hook (runs tests)
