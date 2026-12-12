@@ -32,6 +32,13 @@ main に変更を合わせた状態で、そのルートで次の1行を流し�
 
 `/opt/shipry-archon-ops/scripts/factory-land-check.ts` は工場の VM に固定で置かれた検査の起動口で、合わせた木の外にあるが、この1行は書いたとおりそのまま使う（起動口を外したり、中のコマンドだけを抜き出したりしない）。起動口は工場の共有ホームを汚さないよう、使い捨てのホームでコマンドを動かす（運用リポ lightsound/shipry-archon-ops の `docs/factory-land-check.md`）。
 
+## ホストの決まり（追いついていること）
+
+このリポの main のルールは、PR が main に追いついていること（GitHub の「マージ前にブランチを最新にする」、strict）を求める。
+マージを決める前に PR が main から何コミット遅れているかを読み（`archon forge pr.merge-state`）、1コミットでも遅れていれば、
+衝突が無く CI が緑でもマージを試みず、`behind` で終える（land の指示にある「ホストが最新であることを求めていて、遅れている」にあたる）。
+遅れたまま `merge` を選ぶと、GitHub がマージを断る（HTTP 405）。
+
 ## マージの仕方
 
 squash でマージする。
