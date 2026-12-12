@@ -164,6 +164,7 @@ describe("cn", () => {
 
     it("should not trim or collapse whitespace inside class strings", () => {
       expect(cn(" a ", "b")).toBe(" a  b");
+      expect(cn(" a  x ", "b ")).toBe(" a  x  b ");
     });
 
     it("should keep whitespace-only strings since they are truthy", () => {
