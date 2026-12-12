@@ -161,6 +161,19 @@ describe("cn", () => {
     it("should preserve argument order", () => {
       expect(cn("b", "a", "c")).toBe("b a c");
     });
+
+    it("should not trim or collapse whitespace inside class strings", () => {
+      expect(cn(" a ", "b")).toBe(" a  b");
+      expect(cn(" a  x ", "b ")).toBe(" a  x  b ");
+    });
+
+    it("should keep whitespace-only strings since they are truthy", () => {
+      expect(cn(" ", "a")).toBe("  a");
+    });
+
+    it("should skip empty strings like other falsy values", () => {
+      expect(cn("", "a", "")).toBe("a");
+    });
   });
 
   describe("exports", () => {
