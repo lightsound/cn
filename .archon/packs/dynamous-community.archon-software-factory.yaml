@@ -1,6 +1,8 @@
 # Archon 公式工場（dynamous-community/archon-software-factory）のこのリポ向け設定。
 # 各段階はまず公式工場の既定の方針を読み、次にここで指定したこのリポの方針を読む。食い違えばこのリポの方針が勝つ。
 settings:
-  # どの変更なら聞かずにマージしてよいか。land_gate は既定の shadow のまま:
-  # 毎回人に聞き、「方針ならマージしていたか」を質問に書き添える。
+  # どの変更なら聞かずにマージしてよいか。
   land_policy: .archon/factory/policy/land.md
+  # 方針のすべての行を満たす変更は、聞かずにマージする（policy）。1行でも満たさない・確かめられない変更は、これまでどおり聞く。
+  # 毎回聞く形に戻すときは shadow にする。
+  land_gate: policy
